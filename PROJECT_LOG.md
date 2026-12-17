@@ -50,3 +50,9 @@
 - Lesson 2 validation: request preview and five synthetic unit tests passed, covering
   date filtering, explicit missing years, denominator/threshold rules, trace and
   accumulated values, invalid values, duplicate records and API errors.
+- Live collection succeeded: 35/35 valid Christmas snow-depth readings.
+ACIS identifies 1995, 1998 and 2009 as meeting the 1-inch threshold:
+3/35, or 8.57%.
+- The 1995 value conflicts with an older NWS summary table.
+Retained the ACIS observation unchanged and flagged the discrepancy
+for source/observation-time review.
