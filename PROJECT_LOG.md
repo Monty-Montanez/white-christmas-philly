@@ -26,3 +26,4 @@
   against a live response. The script correctly reports failure instead of creating data.
 - No Git repository, commits, or remote have been created. This is a retrospective
   project log plus the first script, not a reconstructed commit history.
+- First live ACIS request succeeded locally. Returned station metadata confirms Philadelphia International Airport. Christmas 2009 reported 8 inches of snow depth and 0.0 inches of new snowfall, matching the NWS historical reference.
