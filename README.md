@@ -2,6 +2,41 @@
 
 Working question: where near Philadelphia does historical Christmas snow cover become more frequent?
 
+## Current scope
+
+Use **1991-2025**, one fixed window with **35 possible Christmas observations** per station.
+Do not add earlier periods or historical trend comparisons. Initially investigate stations
+within 200 straight-line miles of Philly; the station-coverage minimum remains provisional
+at 25 valid Christmas depth observations. Missing readings are excluded from the denominator.
+
+## Lesson 2: the 35 Christmas dates
+
+Save `christmas_history.py` beside the first script. Keep the first script unchanged.
+
+```powershell
+& 'C:\Users\dasha\AppData\Local\Programs\Python\Python313\python.exe' .\christmas_history.py
+```
+
+The new script requests the full 1991-2025 daily range, then filters December 25 locally.
+It writes 35 rows (including explicit missing-year rows) to
+`data/processed/<run timestamp>/philly_christmas_1991_2025.csv`, plus `summary.json`.
+Raw request/response/manifest files stay in `data/raw/<run timestamp>/` and out of Git.
+Each processed summary includes the raw response hash for provenance.
+
+Optional offline checks (synthetic inputs, not actual weather records):
+
+```powershell
+& 'C:\Users\dasha\AppData\Local\Programs\Python\Python313\python.exe' -m unittest -v test_christmas_history
+```
+
+Both snow elements are in inches. The main percentage uses snow depth >=1 inch divided
+by the count of valid snow-depth readings. Trace values are valid below-threshold
+observations, not exact zero measurements; their raw marker is retained. Missing,
+invalid and accumulated values do not count as valid numerical depth observations.
+Snowfall is retained separately and is not used for the white-Christmas classification.
+Results below 25 valid readings are reported for inspection but flagged as insufficient
+under the provisional coverage rule. Observation timing still requires review.
+
 ## Lesson 1: one API request
 
 An API lets Python ask a data service a structured question and receive structured data.
@@ -39,10 +74,10 @@ Inspect returned station metadata before accepting the station identity.
 ## Next lessons
 
 - Add observation times/flags and inspect their returned structure.
-- Request 1991-2020 and retain December 25 observations.
+- Request 1991-2025 and retain December 25 observations (lesson 2).
 - Count valid Christmas readings; calculate frequency of depth >= 1 inch.
 - Discover nearby stations and apply a 200-mile straight-line radius.
-- Provisionally require 25 valid Christmases out of 30 and review coverage by decade.
+- Provisionally require 25 valid Christmases out of 35; revisit after inspecting coverage.
 - Export station points and histories for the map. Routing comes later.
 
 Snow depth is a station observation, not guaranteed to be a standardized Christmas-morning

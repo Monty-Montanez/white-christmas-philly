@@ -6,8 +6,9 @@
 - Deferred Pennsylvania's unusual New Year's drops for a separate future project.
 - Primary metric: frequency of >= 1 inch of natural snow on December 25.
 - Distinguish snow depth from snowfall; neither should be casually substituted for the other.
-- Initial plan: 1991-2020, 200-mile straight-line radius, >=25 valid Christmases per station.
-  These remain provisional until actual coverage is inspected.
+- Initial plan was 1991-2020. Superseded below by Monty's 1991-2025 scope decision.
+  The 200-mile straight-line radius and >=25 valid Christmases remain provisional
+  until actual coverage is inspected.
 - Correction: earlier Philly figures used different periods (1951-2015 versus 1991-2020).
   Do not compare station percentages from different periods as if they were equivalent.
 - Regional estimates for the Poconos need station-level verification before use.
@@ -24,6 +25,28 @@
 - Validation: Python syntax compilation and request preview passed. The live ACIS
   request also failed with DNS error 11001; API response parsing remains unverified
   against a live response. The script correctly reports failure instead of creating data.
-- No Git repository, commits, or remote have been created. This is a retrospective
-  project log plus the first script, not a reconstructed commit history.
-- First live ACIS request succeeded locally. Returned station metadata confirms Philadelphia International Airport. Christmas 2009 reported 8 inches of snow depth and 0.0 inches of new snowfall, matching the NWS historical reference.
+- At initial delivery no Git repository or commits had been created in this workspace.
+  Monty subsequently reported making the first commit in his own repository.
+
+## 2026-12-17 - First live response and fixed scope
+
+- Monty ran lesson 1 locally and pasted the API response. Returned metadata identifies
+  PHILADELPHIA INTL AP; December 25, 2009 has 8 inches depth and 0.0 inches snowfall.
+  This matches the NWS historical cross-check. The assistant's DNS failure did not
+  prevent Monty's local request. Raw response files remain on Monty's computer.
+- Monty explicitly chose **1991-2025**, 35 possible Christmases, instead of adding
+  earlier periods or trend analysis. Use the same window for every station.
+- Kept first_api_request.py intact and added christmas_history.py as lesson 2.
+- Lesson 2 fetches daily records once, selects December 25 locally, retains raw
+  responses and exports a 35-row CSV with missing dates explicit.
+- Missing readings are excluded from the frequency denominator. Trace depth is a
+  valid below-threshold observation. Accumulated/invalid values require review.
+- Keep snow depth and new snowfall separate; inspect station observation times
+  before using Christmas-morning or calendar-day snowfall labels.
+- Next commit checkpoint: successful lesson 2 run and inspection of station,
+  35-row output, missing values, denominator and a known-year cross-check.
+- AI assisted with code and documentation. Live validation of lesson 2 is pending
+  Monty's run; offline checks are not evidence of actual observed frequencies.
+- Lesson 2 validation: request preview and five synthetic unit tests passed, covering
+  date filtering, explicit missing years, denominator/threshold rules, trace and
+  accumulated values, invalid values, duplicate records and API errors.
