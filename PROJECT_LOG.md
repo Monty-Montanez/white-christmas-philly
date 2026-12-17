@@ -50,9 +50,35 @@
 - Lesson 2 validation: request preview and five synthetic unit tests passed, covering
   date filtering, explicit missing years, denominator/threshold rules, trace and
   accumulated values, invalid values, duplicate records and API errors.
+
+### Station discovery
+
+- Added `find_stations.py` to query ACIS station metadata.
+- Filtered candidates to 200 straight-line miles from central Philly.
+- Kept the study window at 1991–2025.
+- Station record spans do not establish actual Christmas coverage.
+- Six offline tests passed; live validation remains pending.
 - Live collection succeeded: 35/35 valid Christmas snow-depth readings.
 ACIS identifies 1995, 1998 and 2009 as meeting the 1-inch threshold:
 3/35, or 8.57%.
 - The 1995 value conflicts with an older NWS summary table.
+
+### Station discovery: successful live run
+
+- ACIS returned 3,391 station metadata entries.
+- The 200-mile filter retained 2,668 candidates and excluded 723.
+- No metadata issues were detected by the script.
+- Of the candidates, 270 have record spans that could contain
+  at least 25 Christmas observations.
+- Actual Christmas coverage remains unverified.
+- Retained similarly named stations separately pending ID review.
 Retained the ACIS observation unchanged and flagged the discrepancy
 for source/observation-time review.
+- Processed all 270 candidate stations with zero failures.
+- 152 stations meet the provisional 25-of-35 coverage minimum.
+- Retained the other 118 stations in the audit results.
+- Confirmed cached responses are reused on subsequent runs.
+- Noticed several high snow-cover frequencies at stations with
+  insufficient coverage; retained the cutoff pending review.
+- Observation timing and the Philadelphia 1995 source discrepancy
+  remain unresolved.
