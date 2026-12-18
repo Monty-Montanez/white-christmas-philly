@@ -82,3 +82,81 @@ for source/observation-time review.
   insufficient coverage; retained the cutoff pending review.
 - Observation timing and the Philadelphia 1995 source discrepancy
   remain unresolved.
+- Reviewed 270 station summaries against 9,450 Christmas records.
+- Recalculated valid-reading counts, white-Christmas counts,
+  percentages, and coverage eligibility; found no mismatches.
+- Of 152 qualified stations, 27 have all 35 Christmas readings.
+- Binghamton Airport had the highest frequency among qualified
+  stations: 23 of 35 Christmases, or 65.71%.
+- Galeton recorded 19 of 35, or 54.29%, with complete coverage.
+- Laporte recorded 17 of 31, or 54.84%.
+- Missing years sometimes occur in consecutive blocks rather than
+  being scattered. Rock Hill, for example, lacks nine Christmas
+  readings from 2015 onward.
+- Passing the coverage threshold does not guarantee that stations
+  represent identical sets of years. Retained this limitation.
+
+### Cartography in ArcGIS Pro
+
+- Imported station coordinates using XY Table To Point:
+  longitude as X, latitude as Y, and WGS 1984 (EPSG:4326).
+- Filtered the map to the 152 stations with at least 25 valid
+  Christmas snow-depth readings.
+- Used graduated colors to represent historical snow-cover frequency:
+  0–10%, >10–25%, >25–50%, and >50%.
+- Created and imported a custom SVG snowflake marker.
+- Kept symbol sizes consistent so color represents frequency.
+- Styled state polygons and the map background with a navy winter
+  palette and added subdued geographic reference labels.
+- Retained the existing state-boundary geometry rather than adding
+  coastline-processing work.
+
+### Label experiments and layout decisions
+
+- Tested station callouts for Philadelphia Airport, Binghamton,
+  Laporte, and Galeton.
+- Encountered dropped digits in formatted Arcade labels.
+  Verified that the attribute table contained the correct values.
+- Switched to direct numeric concatenation and rounding rather
+  than the earlier number-format expressions.
+- Ultimately removed the statistical callouts because they competed
+  with the map. Kept geographic labels for orientation.
+- Tested different snowflake sizes and adjusted them in the layout.
+- Used a portrait layout with a two-line headline, percentage legend,
+  north arrow, scale bar, and a short definition and coverage note.
+- Retained the basemap provider's lake naming.
+- Deferred additional rankings, routes, and interactive features
+  to keep the finished output focused on the Python project.
+
+### Final map export
+
+- Exported the static map as `PhillyWhiteXmas.webp`.
+- Final title: “Dreaming of a White Christmas?”
+- Study window remains 1991–2025.
+- White Christmas means at least 1 inch of reported snow depth
+  on December 25.
+- Percentages use valid readings, excluding missing observations;
+  trace readings count as below the 1-inch threshold.
+- The map displays historical observed frequencies, not a forecast.
+- Observation-time review and the Philadelphia 1995 discrepancy
+  remain unresolved; no source values were manually overwritten.
+
+### Project outcome and assistance
+
+- Built a Python workflow covering API requests, station discovery,
+  geographic filtering, resumable downloads, data validation,
+  coverage screening, and CSV exports.
+- Sixteen offline tests passed across the history, station-finder,
+  and batch-collector scripts.
+- Used AI assistance for code drafting, debugging, test development,
+  and cartographic guidance.
+- Ran the API requests locally, inspected outputs, maintained Git
+  commits, and created the final cartography in ArcGIS Pro.
+- The static map is the finished visual output. Interactive mapping
+  remains a possible future extension.
+
+  ### Repository presentation
+
+- Added `PhillyWhiteXmas.png` to the repository.
+- Embedded the finished map in the README.
+- Kept raw API downloads excluded from Git.
