@@ -2,6 +2,10 @@
 
 Working question: where near Philadelphia does historical Christmas snow cover become more frequent?
 
+## Result
+
+![Historical Christmas snow cover near Philadelphia, 1991–2025](PhillyWhiteXmas.png)
+
 ## Current scope
 
 Use **1991-2025**, one fixed window with **35 possible Christmas observations** per station.
